@@ -1,0 +1,15 @@
+{
+  "entity": {
+    "sensor": {
+      "device_id": { "default": "mdi:identifier" },
+      "local_ip": { "default": "mdi:ip-network" },
+      "protocol": { "default": "mdi:protocol" }
+    },
+    "button": {
+      "refresh": { "default": "mdi:cloud-refresh" }
+    }
+  },
+  "services": {
+    "get_devices": { "service": "mdi:key-chain" }
+  }
+}

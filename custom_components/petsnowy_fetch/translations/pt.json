@@ -1,0 +1,74 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conta PetSnowy",
+        "description": "Inicia sessão com a mesma conta da app PetSnowy. A integração obtém o Device ID, a Local Key e o IP local dos dispositivos (protocolo 3.3) para o LocalTuya / Tuya Local.",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "country_code": "Indicativo do país"
+        },
+        "data_description": {
+          "country_code": "Sem '+', ex.: 351 para Portugal."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reautenticar PetSnowy",
+        "description": "A cloud PetSnowy rejeitou a password de {email}. Introduz-a novamente.",
+        "data": { "password": "Password" }
+      }
+    },
+    "error": {
+      "invalid_auth": "Email ou password inválidos.",
+      "cannot_connect": "Não foi possível contactar a cloud PetSnowy/Tuya.",
+      "login_failed": "O login falhou (conta não encontrada nesta região ou erro da API). Verifica o email e o indicativo.",
+      "unknown": "Erro inesperado."
+    },
+    "abort": {
+      "already_configured": "Esta conta já está configurada.",
+      "reauth_successful": "Reautenticação concluída."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval_hours": "Intervalo de atualização",
+          "lan_discovery": "Descobrir IP local (UDP 6666/6667)"
+        },
+        "data_description": {
+          "lan_discovery": "Requer o Home Assistant na rede do host (não funciona em Docker em modo bridge)."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "device_id": { "name": "Device ID" },
+      "local_ip": { "name": "IP local" },
+      "protocol": { "name": "Protocolo" }
+    },
+    "binary_sensor": {
+      "cloud_online": { "name": "Online na cloud" }
+    },
+    "button": {
+      "refresh": { "name": "Atualizar da cloud" }
+    }
+  },
+  "exceptions": {
+    "no_entries": { "message": "Não há nenhuma conta PetSnowy configurada." }
+  },
+  "services": {
+    "get_devices": {
+      "name": "Obter dispositivos",
+      "description": "Devolve o Device ID, a Local Key, o IP local e o protocolo de cada dispositivo PetSnowy.",
+      "fields": {
+        "refresh": {
+          "name": "Atualizar",
+          "description": "Consultar a cloud primeiro em vez de usar os dados em cache."
+        }
+      }
+    }
+  }
+}
