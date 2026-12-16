@@ -1,6 +1,9 @@
 {
   "domain": "petsnowy_fetch",
   "name": "PetSnowy Device Fetch",
+  "categories": [
+    "pets"
+  ],
   "codeowners": [
     "@ricard0g0mes"
   ],
